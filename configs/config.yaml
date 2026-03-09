@@ -1,0 +1,33 @@
+# FRP Admin 配置文件
+
+server:
+  host: 0.0.0.0
+  port: 8081
+  mode: release  # debug, release, test
+  read_timeout: 30
+  write_timeout: 30
+
+logger:
+  level: info  # debug, info, warn, error, fatal
+  format: json  # json, console
+  output: stdout  # stdout, file, both
+  file_path: ./logs/frp-admin.log
+  max_size: 100  # MB
+  max_age: 30    # days
+  max_backups: 10
+
+frpc:
+  binary_path: frpc  # frpc可执行文件路径
+  config_path: rpc.toml  # frpc配置文件路径
+  work_dir: ./  # 工作目录
+  auto_start: false  # 是否自动启动
+  restart_delay: 5   # 重启延迟(秒)
+
+database:
+  driver: sqlite  # sqlite, mysql, postgres
+  host: localhost
+  port: 5432
+  user: frp_admin
+  password: secret
+  dbname: ./data/frp-admin.db
+  ssl_mode: disable

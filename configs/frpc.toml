@@ -1,0 +1,62 @@
+# FRP 客户端配置文件
+# 详细文档: https://github.com/fatedier/frp
+
+# 服务器配置
+serverAddr = "127.0.0.1"
+serverPort = 7000
+
+# 身份验证
+auth.method = "token"
+auth.token = "your_token_here"
+
+# 传输配置
+transport.poolCount = 5
+transport.tcpMux = true
+transport.tcpMuxKeepaliveInterval = 30
+transport.heartbeatInterval = 30
+transport.heartbeatTimeout = 90
+
+# 日志配置
+log.to = "console"
+log.level = "info"
+log.maxDays = 3
+
+# Web 管理界面 (可选)
+# webServer.addr = "127.0.0.1"
+# webServer.port = 7400
+# webServer.user = "admin"
+# webServer.password = "admin"
+
+# ==================== 代理配置 ====================
+
+# SSH 服务示例
+[[proxies]]
+name = "ssh"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 22
+remotePort = 6000
+
+# HTTP 服务示例
+# [[proxies]]
+# name = "web"
+# type = "http"
+# localIP = "127.0.0.1"
+# localPort = 8080
+# customDomains = ["your-domain.com"]
+
+# HTTPS 服务示例
+# [[proxies]]
+# name = "https"
+# type = "https"
+# localIP = "127.0.0.1"
+# localPort = 443
+# customDomains = ["your-domain.com"]
+
+# TCP 端口范围示例
+# [[proxies]]
+# name = "tcp-range"
+# type = "tcp"
+# localIP = "127.0.0.1"
+# localPort = 8000-8100
+# remotePort = 8000-8100
